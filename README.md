@@ -31,7 +31,7 @@ npx playwright install chromium
 
 В команде замените YOUR_GITHUB_LOGIN на свой GitHub-логин. Если при создании форка изменили имя репозитория, используйте его адрес и название папки. Для отправки изменений настройте [аутентификацию GitHub](https://docs.github.com/en/authentication/keeping-your-account-and-data-secure/about-authentication-to-github).
 
-Для первой практики и практики по архитектуре учебный аккаунт Testboard и .env не нужны. Файл .env.example и фотография assets/test-photo.png подготовлены для лабораторной; настройку аккаунта, чтение .env и подготовку данных выполняйте на её этапе.
+
 
 ## Запуск и отладка
 
@@ -52,20 +52,18 @@ npm test -- --ui
 npm run report
 ```
 
-В исходном tests/empty-login.spec.js оставлен throw с сообщением TODO. До реализации сценария запуск завершится этой ошибкой. Замените заготовку своим тестом и удалите throw.
 
 При падении Playwright сохраняет screenshot и trace в test-results. В HTML-отчёте можно открыть trace; локально его также можно посмотреть командой `npx playwright show-trace`, указав путь к trace.zip. Результаты запусков и данные сессии исключены из Git.
 
-## Первая практика
 
-В [tests/empty-login.spec.js](tests/empty-login.spec.js) реализуйте **один test()**:
+В tests/practice/login.spec.js находятся два теста: проверка пустой формы входа и проверка email в профиле. Локаторы и действия вынесены в pages/. Тест профиля использует фикстуру authedPage из fixtures/auth.fixture.js.
 
-1. Откройте главную страницу.
-2. Откройте форму входа.
-3. Отправьте форму с пустыми email и паролем.
-4. Проверьте сообщения **«Email обязателен»** и **«Пароль обязателен»**.
-
-Все пять TODO относятся к одному тесту. Локаторы найдите самостоятельно в DevTools. Подробности и критерии готовности — в [задании первой практики](docs/01-first-test.md).
+Для теста профиля скопируйте .env.example в .env и заполните E2E_USER_EMAIL и E2E_USER_PASSWORD. Тест пустой формы можно запускать без аккаунта.
+Запуск тестов
+```bash
+npm test -- tests/practice
+npm test -- tests/practice --repeat-each=3
+```
 
 ## Сохранение работы
 
