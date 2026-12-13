@@ -15,4 +15,8 @@ export class CatalogPage extends BasePage {
     const heading = this.page.getByRole('heading', { name: title, exact: true });
     return this.cards.filter({ has: heading });
   }
+
+  async openAdvertisement(title) {
+    await this.card(title).locator('a[href^="/advertisements/"]').click();
+  }
 }
