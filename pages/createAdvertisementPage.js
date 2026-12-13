@@ -10,6 +10,7 @@ export class CreateAdvertisementPage extends BasePage {
     this.quantityToggle = this.form.locator('[data-marker="quantity-toggle"]');
     this.quantity = this.form.locator('[data-marker="quantity-input"]');
     this.photo = this.form.locator('[data-marker="photo-input"]');
+    this.photoPreview = this.form.locator('[data-marker="photo-gallery"] img');
     this.publishButton = this.form.locator('[data-marker="submit-button"]');
   }
 
