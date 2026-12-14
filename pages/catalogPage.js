@@ -1,9 +1,11 @@
 import { BasePage } from './basePage.js';
+import { AdvertisementCard } from './advertisementCard.js';
 
 export class CatalogPage extends BasePage {
   constructor(page) {
     super(page);
     this.searchInput = page.locator('[data-marker="search-input"]');
+    this.favoritesLink = page.locator('[data-marker="favorites-link-guest"]');
     this.cards = page.getByRole('main').locator('[data-marker="advertisement-card"]');
   }
 
@@ -17,6 +19,11 @@ export class CatalogPage extends BasePage {
   }
 
   async openAdvertisement(title) {
-    await this.card(title).locator('a[href^="/advertisements/"]').click();
+    const card = new AdvertisementCard(this.card(title));
+    await card.open();
+  }
+
+  async openFavorites() {
+    await this.favoritesLink.click();
   }
 }

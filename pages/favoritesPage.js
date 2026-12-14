@@ -13,4 +13,9 @@ export class FavoritesPage extends BasePage {
   async open() {
     await super.open('/favorites');
   }
+
+  card(title) {
+    const heading = this.page.getByRole('heading', { name: title, exact: true });
+    return this.cards.filter({ has: heading });
+  }
 }
