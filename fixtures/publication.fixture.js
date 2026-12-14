@@ -1,9 +1,7 @@
-import { test as base, expect } from './auth.fixture.js';
-import { deleteOwnedAdvertisement } from '../helpers/advertisements.js';
+import { test as base, expect } from './advertisements.fixture.js';
 
 export const test = base.extend({
-  publication: async ({ auth, authedPage, request }, use) => {
-    const ids = new Set();
+  publication: async ({ authedPage, rememberAdvertisement }, use) => {
     const pending = [];
     const failures = [];
 
@@ -14,7 +12,7 @@ export const test = base.extend({
 
         const { id } = await response.json();
         if (!id) throw new Error('В ответе публикации нет ID объявления');
-        ids.add(id);
+        rememberAdvertisement(id);
       } catch (error) {
         failures.push(error);
       }
@@ -34,16 +32,8 @@ export const test = base.extend({
       authedPage.off('request', trackPublication);
       await Promise.all(pending);
 
-      for (const id of ids) {
-        try {
-          await deleteOwnedAdvertisement(request, auth, id);
-        } catch (error) {
-          failures.push(error);
-        }
-      }
-
       if (failures.length > 0) {
-        throw new AggregateError(failures, 'Не удалось очистить данные теста публикации');
+        throw new AggregateError(failures, 'Не удалось сохранить ID опубликованных объявлений');
       }
     }
   },
