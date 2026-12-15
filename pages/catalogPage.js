@@ -25,5 +25,6 @@ export class CatalogPage extends BasePage {
 
   async openFavorites() {
     await this.favoritesLink.click();
+    await this.page.waitForURL(/\/favorites\/?$/);
   }
 }
